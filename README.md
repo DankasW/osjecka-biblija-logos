@@ -13,7 +13,7 @@ Sav tekst Biblije dolazi iz njihovog repozitorija. Ovdje je samo obrada za Logos
 
 | Datoteka | Sadržaj |
 | --- | --- |
-| `osjecka_biblija_logos.docx` | gotova knjiga za Logos (66 knjiga, 31.084 stiha), iz verzije 2.0 od 24. 11. 2026. |
+| `osjecka_biblija_logos.docx` | gotova knjiga za Logos (66 knjiga, 31.102 stiha), uvijek iz zadnje verzije izvornika (verzija piše u porukama commitova) |
 | `obh_json_u_md.py` | pretvara službeni JSON u mape s jednom Markdown datotekom po poglavlju |
 | `logos_bible.py` | iz tih mapa radi `.docx` s Logos oznakama |
 | `LICENSE` | CC BY-SA 4.0, ista licenca kao izvornik |
@@ -40,11 +40,11 @@ Potreban je Python 3 i paket `python-docx` (`pip install python-docx`).
 
 ```
 git clone https://github.com/dario-nop/osjecka_biblija
-python obh_json_u_md.py osjecka_biblija/osjecka_biblija_v2.0.json "Osječka Biblija"
+python obh_json_u_md.py osjecka_biblija/osjecka_biblija.json "Osječka Biblija"
 python logos_bible.py "Osječka Biblija" osjecka_biblija_logos.docx --type bible
 ```
 
-`obh_json_u_md.py` zapisuje i `id_stiha.tsv`, popis stalnih ID-jeva stihova iz izvornika, da se izmjene u novim verzijama lako pronađu.
+`obh_json_u_md.py` zapisuje i `id_stiha.tsv`, popis ID-jeva stihova iz izvornika. Za usporedbu verzija sigurnije je uspoređivati po knjizi, poglavlju i stihu, jer se u verziji 2.1 ID unutar nekoliko poglavlja pomaknuo.
 
 ## Kako je tekst obrađen
 
@@ -53,9 +53,9 @@ python logos_bible.py "Osječka Biblija" osjecka_biblija_logos.docx --type bible
 - Tekst stiha se ne mijenja. Navodnici i interpunkcija ostaju kao u izvorniku.
 - Hebrejski i grčki izvornik i transliteracija iz izvornog JSON-a **nisu** uključeni u ovu knjigu.
 
-## Poznata ograničenja
+## Numeracija
 
-Na nekoliko mjesta izvornik broji stihove po hebrejskom poglavlju, a ne po standardnoj numeraciji (npr. Jona 1,17 je u izvorniku Jona 2,1; isto vrijedi za Br 29,40, 1 Sam 23,29, Job 41,27–34, Pj 6,13, Ez 20,45–49, Hoš 11,12, Dj 19,41 i 2 Kor 13,14). Logos te stihove prihvaća, ali je u paralelnom prikazu s drugim Biblijama tekst ondje pomaknut za jedan stih. Ispravak treba doći u izvornim podacima, pa je javljen uredništvu.
+Od verzije 2.1 izvornik prati englesku (standardnu) numeraciju stihova, istu koju koristi Logos datatype `bible`. Dvije iznimke dolaze iz samog izvornika: Dj 19,40 sadrži i stih 19,41, a 2 Kor 13 ima 13 stihova (KJV 13,14 je ovdje 13,13).
 
 ## Licenca i navođenje izvora
 

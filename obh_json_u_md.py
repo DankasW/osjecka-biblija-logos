@@ -4,7 +4,7 @@
 Zapisi s tekstom "#" su samo poravnanje s drugim numeracijama (README repoa) i preskacu se.
 id_stiha se ne gubi: zapisuje se u <izlaz>/id_stiha.tsv (knjiga, poglavlje, stih, id) za buduca azuriranja.
 
-Pokretanje: python obh_json_u_md.py osjecka_biblija_v2.0.json "Osječka Biblija"
+Pokretanje: python obh_json_u_md.py osjecka_biblija.json "Osječka Biblija"
 """
 import json
 import os

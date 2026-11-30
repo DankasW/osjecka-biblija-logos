@@ -38,7 +38,8 @@ jobs:
         if: steps.izvor.outputs.promjena == 'da'
         run: |
           pip install python-docx
-          json=$(ls izvor/osjecka_biblija_v*.json | sort -V | tail -1)
+          # od v2.1 ime je stalno (osjecka_biblija.json); stari oblik _vX.Y ostaje kao rezerva
+          json=$(ls izvor/osjecka_biblija*.json | sort -V | tail -1)
           echo "JSON: $json"
           python obh_json_u_md.py "$json" md
           python logos_bible.py md osjecka_biblija_logos.docx --type bible
@@ -54,7 +55,7 @@ jobs:
           print("Stihova:", n)
           EOF
           echo "${{ steps.izvor.outputs.commit }}" > UPSTREAM_COMMIT
-          echo "VERZIJA=$(basename "$json" .json | sed 's/osjecka_biblija_//')" >> "$GITHUB_ENV"
+          echo "VERZIJA=v$(python -c "import json,sys; print(json.load(open(sys.argv[1], encoding='utf-8'))[0]['verzija'])" "$json")" >> "$GITHUB_ENV"
 
       - name: Commitaj novu verziju
         if: steps.izvor.outputs.promjena == 'da'
